@@ -1,0 +1,4 @@
+duckdb>=1.0
+pandas>=2.0
+pytest>=7.0
+# Star-schema SQL targets DuckDB locally; Presto/Spark-SQL compatible at scale.

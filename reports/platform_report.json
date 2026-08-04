@@ -1,0 +1,165 @@
+{
+  "logging_validation": {
+    "events_total": 568696,
+    "valid": 554298,
+    "invalid": 14398,
+    "logging_quality_pct": 97.47,
+    "reason_counts": {
+      "invalid_enum": 9664,
+      "missing_required": 3405,
+      "bad_type": 1382,
+      "unknown_event_type": 60
+    }
+  },
+  "warehouse": {
+    "fact_rows": 554298
+  },
+  "product_metrics": {
+    "avg_dau": 1081.0,
+    "mau": 5448,
+    "stickiness": 0.198,
+    "d7_over_d0_retention_pct": 70.1,
+    "funnel": {
+      "sessions": 32435,
+      "with_impression": 32428,
+      "with_engagement": 27824,
+      "with_post": 779
+    }
+  },
+  "governance": {
+    "data_quality": {
+      "invalid_pct": 2.53,
+      "top_reasons": {
+        "invalid_enum": 9664,
+        "missing_required": 3405,
+        "bad_type": 1382,
+        "unknown_event_type": 60
+      },
+      "status": "ATTENTION"
+    },
+    "slas": {
+      "slas": [
+        {
+          "dataset": "analytics.fact_events",
+          "rows": 554298,
+          "invalid_pct": 2.53,
+          "breaches": [
+            "validity"
+          ],
+          "status": "BREACH"
+        },
+        {
+          "dataset": "analytics.dim_user",
+          "rows": 5448,
+          "invalid_pct": 0.0,
+          "breaches": [],
+          "status": "OK"
+        }
+      ],
+      "all_met": false
+    },
+    "privacy": {
+      "raw_pii_columns_in_fact": [],
+      "pii_leak": false,
+      "k_anonymity_threshold": 50,
+      "segments_below_threshold": 0,
+      "policy": {
+        "user_id": "pseudonymize (md5 surrogate); raw id never lands in analytics schema",
+        "country": "retain (coarse geo, not PII on its own)",
+        "event_ts": "retain (truncate to minute at collection)"
+      }
+    }
+  },
+  "ai_assistant": {
+    "inferred_schema_engagement": {
+      "user_id": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "session_id": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "event_ts": {
+        "type": "ts",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "surface": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "app": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "country": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "content_id": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "action": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      },
+      "event_id": {
+        "type": "str",
+        "required": true,
+        "presence_pct": 100.0
+      }
+    },
+    "volume_drift": {
+      "alerts": [
+        {
+          "event_type": "impression",
+          "day_index": 18,
+          "value": 10943,
+          "local_baseline": 18182.5,
+          "robust_z": -5.37,
+          "direction": "drop"
+        },
+        {
+          "event_type": "post_create",
+          "day_index": 22,
+          "value": 48,
+          "local_baseline": 34.5,
+          "robust_z": 4.55,
+          "direction": "spike"
+        },
+        {
+          "event_type": "post_create",
+          "day_index": 27,
+          "value": 30,
+          "local_baseline": 45,
+          "robust_z": -4.5,
+          "direction": "drop"
+        },
+        {
+          "event_type": "post_create",
+          "day_index": 0,
+          "value": 1,
+          "local_baseline": 7,
+          "robust_z": -4.05,
+          "direction": "drop"
+        }
+      ],
+      "n_alerts": 4
+    },
+    "responsible_ai_review": {
+      "safe_to_automate": true,
+      "top_segment": "BR",
+      "concentration_pct": 13.5,
+      "reason": "distributed \u2014 safe to auto-remediate"
+    }
+  }
+}
